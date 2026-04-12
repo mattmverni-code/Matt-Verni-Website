@@ -3,108 +3,538 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@^2.0/dist/tailwind.min.css" rel="stylesheet">
-    <title>Matthew Verni's Resume</title>
+    <title>Matthew Verni | Senior SMB Account Executive @ Okta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --tw-color-primary: #00b4ff;
+        }
+        
+        body { 
+            font-family: 'Inter', system_ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link.active {
+            color: #00b4ff;
+            position: relative;
+        }
+        
+        .nav-link.active:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, #00b4ff, #3b82f6);
+            border-radius: 9999px;
+        }
+        
+        section {
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0a1729 0%, #1e3a8a 100%);
+        }
+        
+        .section-overlay {
+            background: linear-gradient(
+                to bottom,
+                rgba(10, 23, 41, 0.4) 0%,
+                rgba(10, 23, 41, 0.85) 50%,
+                rgba(10, 23, 41, 0.95) 100%
+            );
+        }
+        
+        .content-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .content-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgb(0 180 255 / 0.15);
+        }
+        
+        .logo-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+    </style>
 </head>
-<body class="bg-gray-100 font-sans leading-normal tracking-normal">
-    <header class="bg-blue-600 p-4">
-        <nav class="container mx-auto flex justify-between items-center">
-            <h1 class="text-white text-2xl font-bold">Matthew Verni</h1>
-            <ul class="flex space-x-4 text-white">
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#awards">Awards</a></li>
-                <li><a href="#skills">Skills</a></li>
-            </ul>
-        </nav>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+    <!-- STICKY NAV -->
+    <nav class="sticky top-0 z-50 bg-zinc-950/90 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="https://logo.clearbit.com/okta.com" alt="Okta" class="h-8 w-auto logo-float">
+                <h1 class="text-2xl font-semibold tracking-tight">Matthew Verni</h1>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#senior-ae" class="nav-link flex items-center gap-1.5 hover:text-[#00b4ff]">Senior AE</a>
+                <a href="#smb-ae" class="nav-link flex items-center gap-1.5 hover:text-[#00b4ff]">SMB AE</a>
+                <a href="#sr-sdr" class="nav-link flex items-center gap-1.5 hover:text-[#00b4ff]">Sr. SDR</a>
+                <a href="#strategic-sdr" class="nav-link flex items-center gap-1.5 hover:text-[#00b4ff]">Strategic SDR</a>
+                <a href="#bdr" class="nav-link flex items-center gap-1.5 hover:text-[#00b4ff]">BDR</a>
+                <a href="#education" class="nav-link flex items-center gap-1.5 hover:text-[#00b4ff]">Education</a>
+                <a href="#awards" class="nav-link flex items-center gap-1.5 hover:text-[#00b4ff]">Awards</a>
+                <a href="#skills" class="nav-link flex items-center gap-1.5 hover:text-[#00b4ff]">Skills</a>
+                
+                <a href="https://www.linkedin.com/in/matthewverni/" target="_blank"
+                   class="flex items-center gap-2 bg-white text-zinc-900 hover:bg-[#00b4ff] hover:text-white px-6 py-2.5 rounded-3xl font-semibold transition-all">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+            
+            <!-- Mobile Hamburger -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+                <i class="fas fa-bars" id="hamburger-icon"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 px-8 py-6">
+            <div class="flex flex-col gap-6 text-sm font-medium">
+                <a href="#senior-ae" onclick="toggleMobileMenu()" class="nav-link">Senior SMB Account Executive</a>
+                <a href="#smb-ae" onclick="toggleMobileMenu()" class="nav-link">SMB Account Executive</a>
+                <a href="#sr-sdr" onclick="toggleMobileMenu()" class="nav-link">Sr. Strategic SDR</a>
+                <a href="#strategic-sdr" onclick="toggleMobileMenu()" class="nav-link">Strategic SDR</a>
+                <a href="#bdr" onclick="toggleMobileMenu()" class="nav-link">Business Development Representative</a>
+                <a href="#education" onclick="toggleMobileMenu()" class="nav-link">Education</a>
+                <a href="#awards" onclick="toggleMobileMenu()" class="nav-link">Awards &amp; Certifications</a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="nav-link">Technical Skills</a>
+                <a href="https://www.linkedin.com/in/matthewverni/" target="_blank" class="flex items-center justify-center gap-2 bg-white text-zinc-900 hover:bg-[#00b4ff] hover:text-white py-3 rounded-3xl font-semibold">LinkedIn Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="hero" class="hero-bg min-h-screen flex items-center relative">
+        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white px-6 py-3 rounded-3xl text-sm font-medium mb-8">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400"></span>
+                    </span>
+                    CURRENT ROLE • OKTA
+                </div>
+                
+                <h1 class="text-7xl md:text-8xl font-semibold leading-none tracking-tighter mb-6">
+                    Matthew Verni
+                </h1>
+                <p class="text-4xl text-[#00b4ff] mb-8">Senior SMB Account Executive</p>
+                
+                <div class="flex flex-wrap gap-4 text-lg mb-12">
+                    <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-6 py-4 rounded-3xl">
+                        <i class="fas fa-trophy text-amber-400"></i>
+                        <span>FY26 • 124% attainment</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-6 py-4 rounded-3xl">
+                        <i class="fas fa-arrow-trend-up text-emerald-400"></i>
+                        <span>$530k expansion closed</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-6 py-4 rounded-3xl">
+                        <i class="fas fa-medal text-blue-400"></i>
+                        <span>“Love our Customers” Award</span>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="mailto:mattmverni@gmail.com" 
+                       class="flex items-center gap-3 bg-white text-zinc-900 px-8 py-6 rounded-3xl font-semibold hover:scale-105 transition">
+                        <i class="fas fa-envelope"></i> 
+                        mattmverni@gmail.com
+                    </a>
+                    <a href="tel:4109800087" 
+                       class="flex items-center gap-3 bg-white text-zinc-900 px-8 py-6 rounded-3xl font-semibold hover:scale-105 transition">
+                        <i class="fas fa-phone"></i> 
+                        410-980-0087
+                    </a>
+                    <a href="https://www.okta.com" target="_blank"
+                       class="flex items-center gap-3 border border-white/30 px-8 py-6 rounded-3xl font-semibold hover:bg-white/10 transition">
+                        <img src="https://logo.clearbit.com/okta.com" alt="Okta" class="h-6 w-auto">
+                        Visit Okta
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex md:col-span-5 justify-end">
+                <div class="relative">
+                    <img src="https://logo.clearbit.com/okta.com" alt="Okta" 
+                         class="h-80 w-auto drop-shadow-2xl logo-float">
+                    <div class="absolute -bottom-6 -right-6 bg-white text-zinc-900 text-xs font-mono px-6 py-3 rounded-3xl flex items-center gap-2 shadow-2xl">
+                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                        LIVE • 124% attainment
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-12 left-1/2 flex flex-col items-center gap-2 text-white/60 text-xs tracking-widest">
+            <div>SCROLL TO EXPLORE</div>
+            <i class="fas fa-chevron-down animate-bounce"></i>
+        </div>
     </header>
 
-    <section class="hero bg-white p-8 text-center">
-        <h2 class="text-3xl font-bold mt-4">Professional Summary</h2>
-        <p class="text-gray-700 mt-2">Results-driven Sales Professional with extensive experience in business development, account management, and strategic sales, especially in the SMB sector.</p>
-    </section>
-
-    <section id="experience" class="container mx-auto p-8">
-        <h2 class="text-2xl font-bold mb-4">Experience</h2>
-        <div>
-            <h3 class="text-xl font-semibold">Senior SMB AE</h3>
-            <p>Company Name</p>
-            <p class="text-gray-600">Month YYYY - Present</p>
-            <ul class="list-disc list-inside">
-                <li>Developed strategic partnerships leading to a 30% increase in sales.</li>
-                <li>Managed a portfolio of over 100 SMB clients.</li>
-            </ul>
-        </div>
-
-        <div class="mt-4">
-            <h3 class="text-xl font-semibold">SMB AE</h3>
-            <p>Company Name</p>
-            <p class="text-gray-600">Month YYYY - Month YYYY</p>
-            <ul class="list-disc list-inside">
-                <li>Consistently exceeded sales targets.</li>
-                <li>Implemented customer feedback processes that improved satisfaction rates.</li>
-            </ul>
-        </div>
-
-        <div class="mt-4">
-            <h3 class="text-xl font-semibold">Sr. Strategic SDR</h3>
-            <p>Company Name</p>
-            <p class="text-gray-600">Month YYYY - Month YYYY</p>
-            <ul class="list-disc list-inside">
-                <li>Prospected new business opportunities through targeted outreach.</li>
-                <li>Collaborated with marketing to develop lead generation campaigns.</li>
-            </ul>
-        </div>
-
-        <div class="mt-4">
-            <h3 class="text-xl font-semibold">Strategic SDR</h3>
-            <p>Company Name</p>
-            <p class="text-gray-600">Month YYYY - Month YYYY</p>
-            <ul class="list-disc list-inside">
-                <li>Executed cold calling and email campaigns.</li>
-                <li>Reported metrics to improve strategies.</li>
-            </ul>
-        </div>
-
-        <div class="mt-4">
-            <h3 class="text-xl font-semibold">BDR</h3>
-            <p>Company Name</p>
-            <p class="text-gray-600">Month YYYY - Month YYYY</p>
-            <ul class="list-disc list-inside">
-                <li>Assisted in the development of lead acquisition strategies.</li>
-                <li>Utilized CRM tools to track and report customer interactions.</li>
-            </ul>
+    <!-- SENIOR SMB AE - SAN FRANCISCO SKYLINE -->
+    <section id="senior-ae" class="relative min-h-screen bg-cover bg-center bg-no-repeat flex items-center py-20"
+             style="background-image: url('https://picsum.photos/id/1015/1920/1080');">
+        <div class="section-overlay absolute inset-0"></div>
+        
+        <div class="relative max-w-screen-2xl mx-auto px-8 z-10">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-3 flex flex-col items-center md:items-start">
+                    <a href="https://www.okta.com" target="_blank">
+                        <img src="https://logo.clearbit.com/okta.com" alt="Okta" class="h-20 w-auto mb-6">
+                    </a>
+                    <div class="text-center md:text-left">
+                        <h2 class="text-4xl font-semibold">Senior SMB Account Executive</h2>
+                        <div class="flex items-center gap-2 text-emerald-400 mt-3">
+                            <i class="fas fa-calendar"></i>
+                            <span class="text-sm">July 2025 — Present</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-9">
+                    <ul class="space-y-6 text-lg">
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">124%</span>
+                            <div>FY26 attainment</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">6</span>
+                            <div>New cross-sell logos • $310k new ARR</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">SVP</span>
+                            <div>Selected to lead Customer First Initiative FY27</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-amber-400 text-2xl font-bold">🏆</span>
+                            <div>“Love our Customers” Award — reversed churn + $530k expansion</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">+22%</span>
+                            <div>Onsite meetings as AMER Commercial Drop Team Captain</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="education" class="bg-white p-8">
-        <h2 class="text-2xl font-bold mb-4">Education</h2>
-        <p class="text-xl font-semibold">Widener University</p>
-        <p class="text-gray-600">Bachelor of Science in Business Administration</p>
-        <p class="text-gray-600">Month YYYY - Month YYYY</p>
+    <!-- SMB AE - NEW YORK CITY SKYLINE -->
+    <section id="smb-ae" class="relative min-h-screen bg-cover bg-center bg-no-repeat flex items-center py-20"
+             style="background-image: url('https://picsum.photos/id/160/1920/1080');">
+        <div class="section-overlay absolute inset-0"></div>
+        
+        <div class="relative max-w-screen-2xl mx-auto px-8 z-10">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-3 flex flex-col items-center md:items-start">
+                    <a href="https://www.okta.com" target="_blank">
+                        <img src="https://logo.clearbit.com/okta.com" alt="Okta" class="h-20 w-auto mb-6">
+                    </a>
+                    <div class="text-center md:text-left">
+                        <h2 class="text-4xl font-semibold">SMB Account Executive</h2>
+                        <div class="flex items-center gap-2 text-emerald-400 mt-3">
+                            <i class="fas fa-calendar"></i>
+                            <span class="text-sm">June 2024 — June 2025</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-9">
+                    <ul class="space-y-6 text-lg">
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">128%</span>
+                            <div>FY25 attainment</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">185</span>
+                            <div>Customers managed • +$220k ARR growth</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">PROMOTED</span>
+                            <div>Team Lead after only 6 months</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">30%+</span>
+                            <div>MFA adoption via custom campaigns • $133k new pipeline</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section id="awards" class="bg-white p-8">
-        <h2 class="text-2xl font-bold mb-4">Awards and Certifications</h2>
-        <ul class="list-disc list-inside">
-            <li>Top Sales Representative, Company Name, Year</li>
-            <li>Certified Sales Professional, Institution Name, Year</li>
-        </ul>
+    <!-- SR STRATEGIC SDR - WASHINGTON DC SKYLINE -->
+    <section id="sr-sdr" class="relative min-h-screen bg-cover bg-center bg-no-repeat flex items-center py-20"
+             style="background-image: url('https://picsum.photos/id/1016/1920/1080');">
+        <div class="section-overlay absolute inset-0"></div>
+        
+        <div class="relative max-w-screen-2xl mx-auto px-8 z-10">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-3 flex flex-col items-center md:items-start">
+                    <a href="https://www.okta.com" target="_blank">
+                        <img src="https://logo.clearbit.com/okta.com" alt="Okta" class="h-20 w-auto mb-6">
+                    </a>
+                    <div class="text-center md:text-left">
+                        <h2 class="text-4xl font-semibold">Sr. Strategic Sales Development Representative</h2>
+                        <div class="flex items-center gap-2 text-emerald-400 mt-3">
+                            <i class="fas fa-calendar"></i>
+                            <span class="text-sm">November 2023 — May 2024</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-9">
+                    <ul class="space-y-6 text-lg">
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">$3.86M</span>
+                            <div>Pipeline • 127% attainment (FY25 Q1)</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">$4.98M</span>
+                            <div>Pipeline • 171% attainment (FY24 Q4)</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-amber-400 text-2xl font-bold">🏆</span>
+                            <div>SDR of the Quarter + Team Leader ($11M pipeline)</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">$3.7M</span>
+                            <div>New pipeline → ARR at Verizon, Deloitte, JetBlue</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section id="skills" class="bg-white p-8">
-        <h2 class="text-2xl font-bold mb-4">Skills</h2>
-        <ul class="list-disc list-inside">
-            <li>CRM Software (Salesforce, HubSpot)</li>
-            <li>Lead Generation Techniques</li>
-            <li>Networking & Relationship Building</li>
-            <li>Strategic Planning</li>
-        </ul>
+    <!-- STRATEGIC SDR - CHICAGO SKYLINE -->
+    <section id="strategic-sdr" class="relative min-h-screen bg-cover bg-center bg-no-repeat flex items-center py-20"
+             style="background-image: url('https://picsum.photos/id/1009/1920/1080');">
+        <div class="section-overlay absolute inset-0"></div>
+        
+        <div class="relative max-w-screen-2xl mx-auto px-8 z-10">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-3 flex flex-col items-center md:items-start">
+                    <a href="https://www.okta.com" target="_blank">
+                        <img src="https://logo.clearbit.com/okta.com" alt="Okta" class="h-20 w-auto mb-6">
+                    </a>
+                    <div class="text-center md:text-left">
+                        <h2 class="text-4xl font-semibold">Strategic Sales Development Representative</h2>
+                        <div class="flex items-center gap-2 text-emerald-400 mt-3">
+                            <i class="fas fa-calendar"></i>
+                            <span class="text-sm">April 2023 — October 2023</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-9">
+                    <ul class="space-y-6 text-lg">
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">142%</span>
+                            <div>Attainment • $4.30M pipeline (FY24 Q3)</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">136%</span>
+                            <div>Attainment • $3.95M pipeline (FY24 Q2)</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">ENTERPRISE</span>
+                            <div>Outbound demand generation from enterprise accounts</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <footer class="bg-blue-600 p-4 text-white text-center">
-        <p>© 2026 Matthew Verni. All Rights Reserved.</p>
+    <!-- BDR - SAN FRANCISCO SKYLINE -->
+    <section id="bdr" class="relative min-h-screen bg-cover bg-center bg-no-repeat flex items-center py-20"
+             style="background-image: url('https://picsum.photos/id/1015/1920/1080');">
+        <div class="section-overlay absolute inset-0"></div>
+        
+        <div class="relative max-w-screen-2xl mx-auto px-8 z-10">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-3 flex flex-col items-center md:items-start">
+                    <a href="https://www.okta.com" target="_blank">
+                        <img src="https://logo.clearbit.com/okta.com" alt="Okta" class="h-20 w-auto mb-6">
+                    </a>
+                    <div class="text-center md:text-left">
+                        <h2 class="text-4xl font-semibold">Business Development Representative</h2>
+                        <div class="flex items-center gap-2 text-emerald-400 mt-3">
+                            <i class="fas fa-calendar"></i>
+                            <span class="text-sm">June 2022 — March 2023</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-9">
+                    <ul class="space-y-6 text-lg">
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">162%</span>
+                            <div>Attainment (Feb &amp; Mar FY24 Q1)</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">$1.49M</span>
+                            <div>Pipeline • 147% attainment (FY23 Q4)</div>
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            <span class="text-emerald-400 text-2xl font-bold">$1.98M</span>
+                            <div>Pipeline • 122% attainment (FY23 Q3)</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION - PHILADELPHIA SKYLINE -->
+    <section id="education" class="relative min-h-screen bg-cover bg-center bg-no-repeat flex items-center py-20"
+             style="background-image: url('https://picsum.photos/id/133/1920/1080');">
+        <div class="section-overlay absolute inset-0"></div>
+        
+        <div class="relative max-w-screen-2xl mx-auto px-8 z-10">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-3 flex flex-col items-center md:items-start">
+                    <a href="https://www.widener.edu" target="_blank">
+                        <img src="https://logo.clearbit.com/widener.edu" alt="Widener University" class="h-20 w-auto mb-6">
+                    </a>
+                    <div class="text-center md:text-left">
+                        <h2 class="text-4xl font-semibold">BS in Business Administration: Management</h2>
+                        <div class="flex items-center gap-2 text-emerald-400 mt-3">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="text-sm">Widener University • Chester, PA</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-9">
+                    <ul class="space-y-6 text-lg max-w-md">
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            Honors School of Business Student
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            NCAA Division III Golf Captain
+                        </li>
+                        <li class="flex gap-4 content-card bg-white/10 backdrop-blur-md p-6 rounded-3xl">
+                            Executive Treasurer, Kappa Sigma
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section id="awards" class="bg-zinc-950 py-24 relative">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="text-5xl font-semibold mb-12 flex items-center gap-4"><span class="text-amber-400">🏆</span> Awards &amp; Certifications</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="content-card bg-white/5 border border-white/10 p-10 rounded-3xl">
+                    <i class="fas fa-trophy text-5xl text-amber-400 mb-8"></i>
+                    <p class="text-2xl font-medium">"Love our Customers" SVP Nominated Winner</p>
+                </div>
+                <div class="content-card bg-white/5 border border-white/10 p-10 rounded-3xl">
+                    <i class="fas fa-trophy text-5xl text-amber-400 mb-8"></i>
+                    <p class="text-2xl font-medium">SMB Account Executive Team Lead • Okta for Good Volunteer • Core4 Committee Member</p>
+                </div>
+                <div class="content-card bg-white/5 border border-white/10 p-10 rounded-3xl">
+                    <i class="fas fa-certificate text-5xl text-[#00b4ff] mb-8"></i>
+                    <p class="text-2xl font-medium">Section AI Proficiency Certification • AI Agents Certification</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="bg-zinc-950 py-24 relative border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="text-5xl font-semibold mb-12 flex items-center gap-4"><span class="text-[#00b4ff]">⚡</span> Technical Skills</h2>
+            <div class="flex flex-wrap gap-4">
+                <span class="content-card bg-white/5 hover:bg-white/10 px-8 py-6 rounded-3xl text-xl font-medium">MEDDPICC</span>
+                <span class="content-card bg-white/5 hover:bg-white/10 px-8 py-6 rounded-3xl text-xl font-medium">Command the Message</span>
+                <span class="content-card bg-white/5 hover:bg-white/10 px-8 py-6 rounded-3xl text-xl font-medium">AI Stack (Gemini • Claude • Notebook LM)</span>
+                <span class="content-card bg-white/5 hover:bg-white/10 px-8 py-6 rounded-3xl text-xl font-medium">Salesforce</span>
+                <span class="content-card bg-white/5 hover:bg-white/10 px-8 py-6 rounded-3xl text-xl font-medium">LinkedIn Sales Navigator</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-12 text-center text-xs text-white/40 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center">
+            <div>© 2026 Matthew Verni • Interactive Career Showcase</div>
+            <div class="flex gap-6 mt-6 md:mt-0">
+                <a href="https://www.okta.com" target="_blank" class="hover:text-white">Okta</a>
+                <a href="https://www.widener.edu" target="_blank" class="hover:text-white">Widener University</a>
+                <a href="https://www.linkedin.com/in/matthewverni/" target="_blank" class="hover:text-white">LinkedIn</a>
+            </div>
+            <div class="text-[10px] mt-6 md:mt-0">City skyline backgrounds • Pure achievement history</div>
+        </div>
     </footer>
+
+    <script>
+        function initScrollSpy() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', () => {
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollY >= sectionTop - 300) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('hamburger-icon');
+            
+            menu.classList.toggle('hidden');
+            
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+        
+        window.onload = function() {
+            initScrollSpy();
+            console.log('%c✅ Updated resume website with skyline backgrounds & official logos loaded!', 'color:#00b4ff; font-family:monospace');
+        };
+    </script>
 </body>
 </html>
